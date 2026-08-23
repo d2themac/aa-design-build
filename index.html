@@ -621,11 +621,14 @@
     font-weight: 600;
     cursor: pointer;
     list-style: none;
+    color: var(--color-text);
+    transition: color 0.2s;
   }
 
   summary::-webkit-details-marker { display: none; }
 
-  details.highlight summary { color: var(--color-accent-dark); }
+  summary:hover,
+  details[open] > summary { color: var(--color-accent-dark); }
 
   details p {
     margin-top: 14px;
@@ -1004,19 +1007,19 @@
     <h2>Frequently asked questions</h2>
   </div>
   <div class="faq">
-    <details class="highlight" open>
+    <details name="faq">
       <summary>Can I supply my own materials or fittings?</summary>
       <p>Absolutely — we're happy to work with the specific materials and fittings you have in mind. We'll just make sure everything you choose works for your space, fits your budget, and meets the high standard we hold for every project we deliver.</p>
     </details>
-    <details>
+    <details name="faq">
       <summary>How much will my renovation cost?</summary>
       <p>Placeholder — pricing depends on scope, materials and finishes. We provide a clear, itemised estimate before any work begins.</p>
     </details>
-    <details>
+    <details name="faq">
       <summary>How long will it take?</summary>
       <p>Placeholder — timelines vary by project size. We'll give you a realistic schedule as part of your proposal.</p>
     </details>
-    <details>
+    <details name="faq">
       <summary>Do you work on bathrooms only, or full homes?</summary>
       <p>Placeholder — our focus is bathrooms and built-in cabinetry, with full design, build and installation handled in-house.</p>
     </details>
