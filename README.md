@@ -1,10 +1,10 @@
-# Andrei Andieka Design & Build
+# Andrei Andreica Design & Build
 
-Professional single-page website for Andrei Andieka, a design and build contractor specializing in bathrooms and bespoke cabinetry in London.
+Professional single-page website for Andrei Andreica, a design and build contractor specializing in bathrooms and bespoke cabinetry in London.
 
 ## About
 
-With over 25 years of experience as a trained architect and builder, Andrei Andieka provides end-to-end design, build, and installation services for:
+With over 25 years of experience as a trained architect and builder, Andrei Andreica provides end-to-end design, build, and installation services for:
 - Bathroom renovations
 - Bespoke cabinetry and built-in storage
 - Interior design and space planning
