@@ -621,14 +621,15 @@
     font-weight: 600;
     cursor: pointer;
     list-style: none;
-    color: var(--color-text);
+    padding: 6px 0;
+    color: var(--color-accent-dark);
     transition: color 0.2s;
   }
 
   summary::-webkit-details-marker { display: none; }
 
   summary:hover,
-  details[open] > summary { color: var(--color-accent-dark); }
+  details[open] > summary { color: var(--color-text); }
 
   details p {
     margin-top: 14px;
@@ -739,6 +740,31 @@
 
   @media (max-width: 768px) {
     .side-tab { display: none; }
+
+    section { padding: 64px 20px; }
+
+    header {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+    }
+
+    header .logo { justify-self: center; margin-left: 0; }
+
+    nav ul {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 20px;
+    }
+
+    nav a { font-size: 15px; }
+
+    .testimonials { padding: 44px 20px; }
+
+    .review-link-about { padding-left: 20px; padding-right: 20px; }
+
+    .final-cta { padding: 56px 24px; }
 
     .hero {
       grid-template-columns: 1fr;
@@ -1058,6 +1084,19 @@
   <p>&copy; Andrei Andieka Design &amp; Build</p>
   <p>Contact details to be added.</p>
 </footer>
+
+<script>
+  /* Fallback for browsers without native <details name> accordion grouping.
+     Harmless no-op where the browser already handles it. */
+  document.querySelectorAll('.faq details[name]').forEach(function (item) {
+    item.addEventListener('toggle', function () {
+      if (!item.open) return;
+      document.querySelectorAll('.faq details[name]').forEach(function (other) {
+        if (other !== item) other.open = false;
+      });
+    });
+  });
+</script>
 
 </body>
 </html>
