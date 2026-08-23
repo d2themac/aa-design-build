@@ -238,6 +238,34 @@
     margin: 0 auto 48px;
   }
 
+  /* Google review links */
+  .review-link a {
+    color: var(--color-accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .review-link a:hover { color: var(--color-accent-dark); }
+
+  /* Sits directly under the Testimonials headline */
+  .testimonials-heading + .review-link {
+    margin: 0 0 34px;
+    text-align: center;
+    font-size: 13px;
+  }
+
+  .testimonials-heading.has-review-link { margin-bottom: 10px; }
+
+  /* Sits between the About bio and the Services panel */
+  .review-link-about {
+    text-align: center;
+    padding: 0 48px 58px;
+    font-family: var(--font-heading);
+    font-size: clamp(24px, 3.4vw, 32px);
+  }
+
+  #about { padding-bottom: 26px; }
+
   .testimonials-inner {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -765,8 +793,8 @@
 </section>
 
 <div class="testimonials">
-  <h2 class="testimonials-heading">Testimonials</h2>
-  <p style="text-align: center; font-size: 13px; color: var(--color-muted); margin: 12px 0 32px;"><a href="https://www.google.com/search?q=Andrei+Andieka+Design+Build+reviews" target="_blank" style="color: var(--color-accent); text-decoration: none; font-weight: 600;">⭐ Read our Google Reviews</a></p>
+  <h2 class="testimonials-heading has-review-link">Testimonials</h2>
+  <p class="review-link"><a href="https://www.google.com/search?q=Andrei+Andieka+Design+Build+reviews" target="_blank">⭐ Read our Google Reviews</a></p>
   <div class="testimonials-inner">
     <div class="testimonial">
       <div class="testimonial-inner">
@@ -811,8 +839,8 @@
   </div>
 </section>
 
-<div style="text-align: center; padding: 0 48px 8px; max-width: 720px; margin: 0 auto;">
-  <p style="font-size: 13px; color: var(--color-muted); margin: 0;"><a href="https://www.google.com/search?q=Andrei+Andieka+Design+Build+reviews" target="_blank" style="color: var(--color-accent); text-decoration: none; font-weight: 600;">⭐ Read our Google Reviews</a></p>
+<div class="review-link review-link-about">
+  <a href="https://www.google.com/search?q=Andrei+Andieka+Design+Build+reviews" target="_blank">⭐ Read our Google Reviews</a>
 </div>
 
 <section class="section-alt" id="services">
