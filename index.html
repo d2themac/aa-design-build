@@ -259,12 +259,12 @@
   /* Sits between the About bio and the Services panel */
   .review-link-about {
     text-align: center;
-    padding: 0 48px 58px;
+    padding: 0 48px 68px;
     font-family: var(--font-heading);
     font-size: clamp(24px, 3.4vw, 32px);
   }
 
-  #about { padding-bottom: 26px; }
+  #about { padding-bottom: 16px; }
 
   .testimonials-inner {
     display: grid;
@@ -723,14 +723,15 @@
     font-size: 13px;
     letter-spacing: 2.5px;
     text-transform: uppercase;
-    color: var(--color-text);
+    font-weight: 600;
+    color: var(--color-accent-dark);
     text-decoration: none;
     z-index: 5;
     transition: color 0.2s;
   }
 
   .side-tab:hover {
-    color: var(--color-accent-dark);
+    color: var(--color-text);
   }
 
   @media (max-width: 768px) {
