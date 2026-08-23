@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Andrei Andieka | Design & Build</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-bg: #ffffff;
+    --color-bg-alt: #f7f5f1;
+    --color-text: #1a1a1a;
+    --color-accent: #b08d57;
+    --color-accent-dark: #8a6d40;
+    --color-muted: #6b6b6b;
+    --color-border: #e8e4dc;
+    --color-side-text: #a89c86;
+    --font-heading: 'Fraunces', 'Playfair Display', Georgia, serif;
+    --font-body: 'Inter', Helvetica, Arial, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+  }
+
+  a { color: inherit; }
+
+  header {
+    position: sticky;
+    top: 0;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 14px 48px;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--color-border);
+    z-index: 10;
+  }
+
+  header .logo { justify-self: start; margin-left: 28px; }
+  header nav { justify-self: center; }
+
+  .logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-heading);
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .logo-mark {
+    position: relative;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: 1px solid var(--color-text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 21px;
+    line-height: 0.85;
+  }
+
+  .logo-mark span:first-child {
+    width: 100%;
+    text-align: center;
+    padding-bottom: 6px;
+    position: relative;
+    top: -2px;
+  }
+
+  .logo-mark span:last-child {
+    padding-top: 6px;
+    position: relative;
+    top: -3px;
+  }
+
+  .logo-mark-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 1px;
+    background: var(--color-text);
+  }
+
+  .logo-text {
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  nav ul {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  nav a {
+    font-family: var(--font-heading);
+    text-decoration: none;
+    font-size: 16px;
+    letter-spacing: 0.3px;
+  }
+
+  nav a:hover { color: var(--color-accent); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    color: var(--color-text);
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    border: 1px solid var(--color-text);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .btn svg { width: 36px; height: 36px; flex-shrink: 0; }
+
+  .btn:hover { background: var(--color-text); color: #ffffff; }
+
+  .btn-whatsapp svg { color: #25D366; }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--color-text);
+    border: 1px solid var(--color-text);
+  }
+
+  .btn-outline:hover { background: var(--color-text); color: #fff; }
+
+  section { padding: 100px 48px; }
+
+  .section-alt { background: var(--color-bg-alt); }
+
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-size: 14px;
+    color: var(--color-accent-dark);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  h1, h2, h3 { font-family: var(--font-heading); }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 60px;
+    padding-top: 80px;
+    padding-bottom: 60px;
+  }
+
+  .hero h1 {
+    font-size: 60px;
+    line-height: 1.05;
+    font-weight: 700;
+    margin-bottom: 24px;
+  }
+
+  .hero p {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--color-muted);
+    max-width: 420px;
+    margin-bottom: 16px;
+  }
+
+  .hero-cta {
+    max-width: 420px;
+    text-align: center;
+  }
+
+  .hero-cta-lead {
+    font-size: 14px;
+    font-style: italic;
+    color: var(--color-muted);
+    margin-bottom: 16px;
+  }
+
+  .hero-cta-note {
+    font-size: 12px;
+    color: var(--color-muted);
+    margin-top: 16px;
+  }
+
+  .hero-image {
+    width: 100%;
+    aspect-ratio: 4/3.2;
+    background-color: #ece5da;
+    background-image: url('https://images.unsplash.com/photo-1631396326838-de37e5f8bcbc?w=1200&q=80&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 6px;
+  }
+
+  /* Testimonial strip */
+  .testimonials {
+    padding: 44px 48px;
+    background: var(--color-bg-alt);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .testimonials-heading {
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 700;
+    text-align: center;
+    max-width: 1100px;
+    margin: 0 auto 48px;
+  }
+
+  .testimonials-inner {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .testimonial {
+    perspective: 1400px;
+    height: 300px;
+  }
+
+  .testimonial-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    animation-name: testimonialFlip;
+    animation-duration: 12s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+  }
+
+  .testimonial:nth-child(1) .testimonial-inner { animation-delay: 0s; }
+  .testimonial:nth-child(2) .testimonial-inner { animation-delay: 4s; }
+  .testimonial:nth-child(3) .testimonial-inner { animation-delay: 8s; }
+
+  .testimonial:hover .testimonial-inner {
+    transform: rotateY(180deg) !important;
+    animation-play-state: paused;
+  }
+
+  @keyframes testimonialFlip {
+    0%   { transform: rotateY(0deg); }
+    48%  { transform: rotateY(0deg); }
+    58%  { transform: rotateY(180deg); }
+    90%  { transform: rotateY(180deg); }
+    100% { transform: rotateY(360deg); }
+  }
+
+  .testimonial-front, .testimonial-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+  }
+
+  .testimonial-front {
+    background: #fff;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .testimonial-back {
+    transform: rotateY(180deg);
+    background-size: cover;
+    background-position: center;
+  }
+
+  .testimonial blockquote {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-text);
+    margin-bottom: 18px;
+  }
+
+  .testimonial cite {
+    display: block;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .testimonial .location {
+    color: var(--color-muted);
+    font-size: 13px;
+  }
+
+  /* Intro / CTA block */
+  .intro {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .avatar-placeholder {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background-color: var(--color-bg-alt);
+    background-image: url('https://images.unsplash.com/photo-1784841399243-84f63b4f5e4a?w=300&q=80&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center 20%;
+    border: 1px solid var(--color-border);
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-muted);
+    overflow: hidden;
+  }
+
+  .intro h2 { font-size: clamp(28px, 5vw, 44px); margin-bottom: 20px; }
+
+  .intro p {
+    color: var(--color-muted);
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+
+  /* Process steps */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    max-width: 1100px;
+    margin: 60px auto 0;
+  }
+
+  .step-number {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--color-text);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .step h3 { font-size: 20px; margin-bottom: 10px; }
+
+  .step p { color: var(--color-muted); font-size: 15px; line-height: 1.6; }
+
+  /* Service tiers */
+  .tiers {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    max-width: 900px;
+    margin: 60px auto 0;
+  }
+
+  .tier {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--color-accent);
+    border-radius: 8px;
+    padding: 40px;
+    background: #fff;
+  }
+
+  .tier .btn { margin-top: auto; align-self: flex-start; }
+
+  .tier h3 { font-size: 22px; margin-bottom: 12px; }
+
+  .tier p.desc { color: var(--color-muted); font-size: 15px; margin-bottom: 24px; }
+
+  .tier ul { list-style: none; margin-bottom: 24px; }
+
+  .tier li {
+    font-size: 14px;
+    padding: 8px 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .tier li:first-child { border-top: none; }
+
+  /* Trust section */
+  .trust-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  .trust-list { list-style: none; }
+
+  .trust-list li {
+    font-size: 15px;
+    padding: 10px 0 10px 28px;
+    position: relative;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .trust-list li:first-child { border-top: none; }
+
+  .trust-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--color-accent-dark);
+    font-weight: 700;
+  }
+
+  /* Portfolio */
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1100px;
+    margin: 50px auto 0;
+  }
+
+  .portfolio-item {
+    aspect-ratio: 4/5;
+    background: linear-gradient(135deg, #ece5da, #d8cdb8);
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .portfolio-item img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    animation: portfolioFade 12s infinite;
+  }
+
+  @keyframes portfolioFade {
+    0%   { opacity: 0; }
+    3%   { opacity: 1; }
+    30%  { opacity: 1; }
+    33%  { opacity: 0; }
+    100% { opacity: 0; }
+  }
+
+  /* Capabilities */
+  .capabilities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: 50px auto 0;
+  }
+
+  .capability {
+    position: relative;
+    min-height: 200px;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    overflow: hidden;
+  }
+
+  .cap-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    opacity: 0;
+    animation-duration: 9s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+  }
+
+  .cap-title { animation-name: capTitleFade; opacity: 1; }
+  .cap-desc { animation-name: capDescFade; opacity: 0; }
+
+  .capabilities-grid .capability:nth-child(1) .cap-face { animation-delay: 0s; }
+  .capabilities-grid .capability:nth-child(2) .cap-face { animation-delay: 1.5s; }
+  .capabilities-grid .capability:nth-child(3) .cap-face { animation-delay: 3s; }
+  .capabilities-grid .capability:nth-child(4) .cap-face { animation-delay: 4.5s; }
+  .capabilities-grid .capability:nth-child(5) .cap-face { animation-delay: 6s; }
+  .capabilities-grid .capability:nth-child(6) .cap-face { animation-delay: 7.5s; }
+
+  .cap-title h3 {
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 600;
+    line-height: 1.15;
+    margin: 0;
+  }
+
+  .cap-desc p {
+    color: var(--color-muted);
+    font-size: 16px;
+    font-style: italic;
+    letter-spacing: 0.2px;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  .cap-desc p::before { content: "\201C"; }
+  .cap-desc p::after { content: "\201D"; }
+
+  @keyframes capTitleFade {
+    0%   { opacity: 1; }
+    4%   { opacity: 0; }
+    66%  { opacity: 0; }
+    70%  { opacity: 1; }
+    100% { opacity: 1; }
+  }
+
+  @keyframes capDescFade {
+    0%   { opacity: 0; }
+    4%   { opacity: 1; }
+    66%  { opacity: 1; }
+    70%  { opacity: 0; }
+    100% { opacity: 0; }
+  }
+
+  .capability:hover .cap-title { opacity: 0 !important; animation-play-state: paused; }
+  .capability:hover .cap-desc { opacity: 1 !important; animation-play-state: paused; }
+
+  /* FAQ */
+  .faq {
+    max-width: 720px;
+    margin: 50px auto 0;
+  }
+
+  .terms-body {
+    max-width: 720px;
+    margin: 32px auto 0;
+  }
+
+  .terms-body p {
+    color: var(--color-muted);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .terms-body p:last-child { margin-bottom: 0; }
+
+  details {
+    border-top: 1px solid var(--color-border);
+    padding: 20px 0;
+  }
+
+  details:last-child { border-bottom: 1px solid var(--color-border); }
+
+  summary {
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+
+  details.highlight summary { color: var(--color-accent-dark); }
+
+  details p {
+    margin-top: 14px;
+    color: var(--color-muted);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* Final CTA */
+  .final-cta {
+    text-align: center;
+    background: var(--color-text);
+    color: #fff;
+    border-radius: 8px;
+    padding: 70px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .final-cta h2 { font-size: 34px; margin-bottom: 16px; }
+  .final-cta p { color: #ccc; margin-bottom: 24px; max-width: 640px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+  .final-cta .btn { margin-top: 8px; }
+
+  .final-cta-contact {
+    color: #ffffff;
+    font-size: 14px;
+    margin-top: 20px;
+  }
+
+  .final-cta-contact a {
+    color: #ffffff;
+    text-decoration: underline;
+  }
+
+  .quote-form-divider {
+    color: #999;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 40px 0 20px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .quote-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  .quote-form .full { grid-column: 1 / -1; }
+
+  .quote-form label {
+    display: block;
+    font-size: 13px;
+    color: #ddd;
+    margin-bottom: 6px;
+  }
+
+  .quote-form input,
+  .quote-form select,
+  .quote-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: #fff;
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 14px;
+  }
+
+  .quote-form textarea { resize: vertical; min-height: 100px; }
+
+  .quote-form .btn { margin-top: 4px; }
+
+  footer {
+    padding: 48px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--color-muted);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .side-tab {
+    position: fixed;
+    top: calc(50% + 30px);
+    right: 18px;
+    writing-mode: vertical-rl;
+    transform: translateY(-50%) rotate(180deg);
+    white-space: nowrap;
+    font-size: 13px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--color-text);
+    text-decoration: none;
+    z-index: 5;
+    transition: color 0.2s;
+  }
+
+  .side-tab:hover {
+    color: var(--color-accent-dark);
+  }
+
+  @media (max-width: 768px) {
+    .side-tab { display: none; }
+
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding-top: 48px;
+    }
+
+    .hero h1 { font-size: 44px; }
+
+    .hero p, .hero-cta { max-width: 100%; }
+
+    .steps, .tiers, .trust-grid, .portfolio-grid, .quote-form, .capabilities-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .testimonials-inner {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#home" class="logo">
+    <div class="logo-mark"><span>A</span><span>A</span><div class="logo-mark-line"></div></div>
+    <div class="logo-text">Andrei Andieka<br>Design &amp; Build</div>
+  </a>
+  <nav>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </nav>
+</header>
+
+<a href="#quote" class="side-tab">Contact Us</a>
+
+<section class="hero" id="home">
+  <div>
+    <h1>DESIGN.<br>BUILD.<br>INSTALL.</h1>
+    <p>We specialise in bathrooms and built in cabinetry, delivering sophisticated architectural solutions through bespoke design, precision build, and professional installation.</p>
+    <div class="hero-cta">
+      <p class="hero-cta-lead">If you want a quick opinion&hellip;</p>
+      <a href="https://wa.me/XXXXXXXXXXX" class="btn btn-whatsapp">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.149-.15.298-.347.446-.52.15-.174.2-.298.298-.497.099-.198.05-.372-.05-.52-.099-.148-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.03 3.1 4.914 4.222.687.264 1.223.422 1.64.54.69.196 1.317.169 1.813.102.553-.075 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.017 2C6.484 2 2 6.483 2 12.017c0 2.017.588 3.897 1.6 5.485L2 22l4.622-1.575c1.523.937 3.32 1.474 5.395 1.474 5.533 0 10.017-4.483 10.017-10.017C22.034 6.483 17.55 2 12.017 2zm0 18.017c-1.784 0-3.446-.516-4.85-1.408l-.348-.213-3.037 1.033 1.06-2.958-.226-.363a8.02 8.02 0 0 1-1.24-4.09c0-4.416 3.594-8.01 8.01-8.01 4.417 0 8.01 3.594 8.01 8.01 0 4.417-3.593 8.01-8.01 8.01z"/></svg>
+        Send a WhatsApp Video
+      </a>
+      <p class="hero-cta-note">Add as much detail and commentary as you can, and we'll get in touch to talk it through.</p>
+    </div>
+  </div>
+  <div class="hero-image"></div>
+</section>
+
+<div class="testimonials">
+  <h2 class="testimonials-heading">Testimonials</h2>
+  <div class="testimonials-inner">
+    <div class="testimonial">
+      <div class="testimonial-inner">
+        <div class="testimonial-front">
+          <blockquote>"Andrei took all the stress out of our renovation. He talked us through everything so we always knew what was happening and never felt in the dark."</blockquote>
+          <cite>Client Name</cite>
+          <span class="location">Location</span>
+        </div>
+        <div class="testimonial-back" style="background-image: url('https://images.unsplash.com/photo-1756079664354-34944e001f6d?w=700&q=80&auto=format&fit=crop');"></div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-inner">
+        <div class="testimonial-front">
+          <blockquote>"Such a friendly, easy person to have in the house. It felt like having a mate round who just happened to be brilliant at his job."</blockquote>
+          <cite>Client Name</cite>
+          <span class="location">Location</span>
+        </div>
+        <div class="testimonial-back" style="background-image: url('https://images.unsplash.com/photo-1558997519-83ea9252edf8?w=700&q=80&auto=format&fit=crop');"></div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-inner">
+        <div class="testimonial-front">
+          <blockquote>"From the first phone call to the final little touch up, everything felt easy. Couldn't recommend Andrei enough."</blockquote>
+          <cite>Client Name</cite>
+          <span class="location">Location</span>
+        </div>
+        <div class="testimonial-back" style="background-image: url('https://images.unsplash.com/photo-1722603929412-18920329dee3?w=700&q=80&auto=format&fit=crop');"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="intro">
+    <div class="avatar-placeholder"></div>
+    <div class="eyebrow">About</div>
+    <h2>Meet Andrei</h2>
+    <p>A trained architect and builder with over 25 years' experience, I bring every project from the drawing board to the final result with myself and a trusted team, and take real pride in getting it right.</p>
+    <p>Alongside architecture and building, I am also highly experienced in plumbing and electrics, so I understand a space fully before any work begins. Carpentry is a complementary strength I genuinely love, especially designing and creating bespoke cabinets, built in storage and bathrooms. It is simply the part of the trade I have chosen to focus on, working just as comfortably with premium materials as with more everyday ones, and always finding a way to make things work well for the space and the budget. Over many years I have worked with a wide range of companies and clients on commercial and residential projects alike, from churches and libraries to residential homes and everything in between.</p>
+  </div>
+</section>
+
+<section class="section-alt" id="services">
+  <div class="intro">
+    <div class="eyebrow">Services</div>
+    <h2>What kind of client are you?</h2>
+    <p>Whether you'd rather hand over the whole project or stay closely involved in every decision, there's a way of working that suits you.</p>
+  </div>
+
+  <div class="tiers">
+    <div class="tier">
+      <h3>Design &amp; Build</h3>
+      <p class="desc">For landlords, property owners and public buildings who want the whole project taken on and delivered, start to finish, with minimal input needed from you.</p>
+      <ul>
+        <li>Full design &amp; specification</li>
+        <li>Transparent, fixed-price quote</li>
+        <li>Milestone-based delivery</li>
+        <li>Progress updates throughout</li>
+      </ul>
+      <a href="#contact" class="btn">Learn more</a>
+    </div>
+    <div class="tier featured">
+      <h3>Bespoke Design &amp; Build</h3>
+      <p class="desc">For homeowners who want a closer, more personal service, shaped around exactly what you have in mind.</p>
+      <ul>
+        <li>Choose your own materials, as long as they are suitable and available</li>
+        <li>Dedicated single point of contact</li>
+        <li>Bathrooms &amp; built-in cabinetry focus</li>
+      </ul>
+      <a href="#contact" class="btn">Learn more</a>
+    </div>
+  </div>
+
+  <div class="capabilities-grid">
+    <div class="capability">
+      <div class="cap-face cap-title"><h3>Interior Design &amp; Space Planning</h3></div>
+      <div class="cap-face cap-desc"><p>We translate complex spatial concepts into sophisticated architectural narratives, focusing on structural integrity and aesthetic harmony.</p></div>
+    </div>
+    <div class="capability">
+      <div class="cap-face cap-title"><h3>Bespoke Builds</h3></div>
+      <div class="cap-face cap-desc"><p>Our team delivers precision-engineered custom builds, combining artisanal craftsmanship with high-performance materials for lasting value.</p></div>
+    </div>
+    <div class="capability">
+      <div class="cap-face cap-title"><h3>Installation</h3></div>
+      <div class="cap-face cap-desc"><p>We ensure every project is executed with meticulous attention to detail, delivering flawless installations that meet the highest standards.</p></div>
+    </div>
+    <div class="capability">
+      <div class="cap-face cap-title"><h3>Interior Design</h3></div>
+      <div class="cap-face cap-desc"><p>Creating immersive environments that balance functionality with refined visual storytelling and artisanal material selection.</p></div>
+    </div>
+    <div class="capability">
+      <div class="cap-face cap-title"><h3>Technical Planning</h3></div>
+      <div class="cap-face cap-desc"><p>We manage the intricate technical aspects of every project, ensuring seamless coordination between design, build, and installation phases.</p></div>
+    </div>
+    <div class="capability">
+      <div class="cap-face cap-title"><h3>Project Management</h3></div>
+      <div class="cap-face cap-desc"><p>Leading complex projects from concept to completion with a focus on precision, quality, and the delivery of sophisticated spatial solutions.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="section-alt">
+  <div class="intro">
+    <div class="eyebrow">Why the right plan matters</div>
+    <h2>Renovate with confidence, start to finish</h2>
+    <p>Full home and bathroom renovations are complex. <u>Without a clear plan, small gaps turn into delays</u>, budget overruns and stress. We fix that upfront — with a structured, transparent process from design through to installation.</p>
+    <a href="#quote" class="btn">Get Your Estimate</a>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-number">1</div>
+      <h3>Design your space</h3>
+      <p>We <u>can</u> set the layout, choose materials and finishes, and turn your ideas into a complete, buildable plan.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">2</div>
+      <h3>Transparent scope &amp; pricing</h3>
+      <p>A detailed scope of works and clear, upfront pricing — no gaps, no guesswork, fewer surprises later.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">3</div>
+      <h3>Precision build &amp; install</h3>
+      <p>Structured delivery with milestone check-ins, so your project stays on track from first fix to final finish.</p>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="intro">
+    <div class="eyebrow">Portfolio</div>
+    <h2>Bringing new life to every room</h2>
+    <p>We blend style, comfort and practicality to transform every room into a space that truly works for you.</p>
+  </div>
+  <div class="portfolio-grid">
+    <div class="portfolio-item">
+      <img src="work-1.png" alt="Andrei Andieka Design & Build project" style="animation-delay: 0s;">
+      <img src="work-2.png" alt="Andrei Andieka Design & Build project" style="animation-delay: 4s;">
+      <img src="work-3.png" alt="Andrei Andieka Design & Build project" style="animation-delay: 8s;">
+    </div>
+    <div class="portfolio-item"></div>
+    <div class="portfolio-item"></div>
+    <div class="portfolio-item"></div>
+    <div class="portfolio-item"></div>
+    <div class="portfolio-item"></div>
+  </div>
+</section>
+
+<section class="final-cta" id="quote">
+  <h2>Get a Quote</h2>
+  <p>The best place we like to start is a short WhatsApp video of your space, talking through what you'd like changed. It gives us a clear idea before we even arrive, which saves everyone time and money and gets us straight to work. However, of course, we can come and visit you in person if WhatsApp is not your thing.</p>
+  <p>When I do visit, I'll measure up and check things like power and plumbing, with you there to talk through exactly what you have in mind. Where possible, I also appreciate a quiet ten minutes to inspect the space on my own beforehand, so I can properly assess everything without distraction. I like to carry out every visit myself, so you're always dealing directly with the person doing the work.</p>
+  <a href="https://wa.me/XXXXXXXXXXX" class="btn btn-whatsapp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.149-.15.298-.347.446-.52.15-.174.2-.298.298-.497.099-.198.05-.372-.05-.52-.099-.148-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.03 3.1 4.914 4.222.687.264 1.223.422 1.64.54.69.196 1.317.169 1.813.102.553-.075 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.017 2C6.484 2 2 6.483 2 12.017c0 2.017.588 3.897 1.6 5.485L2 22l4.622-1.575c1.523.937 3.32 1.474 5.395 1.474 5.533 0 10.017-4.483 10.017-10.017C22.034 6.483 17.55 2 12.017 2zm0 18.017c-1.784 0-3.446-.516-4.85-1.408l-.348-.213-3.037 1.033 1.06-2.958-.226-.363a8.02 8.02 0 0 1-1.24-4.09c0-4.416 3.594-8.01 8.01-8.01 4.417 0 8.01 3.594 8.01 8.01 0 4.417-3.593 8.01-8.01 8.01z"/></svg>
+    Send a WhatsApp Video
+  </a>
+  <p class="final-cta-contact">Or call us on 07123 456789, or email <a href="mailto:hello@aadesignandbuild.co.uk">hello@aadesignandbuild.co.uk</a>.</p>
+
+  <div class="quote-form-divider">Or fill in your details below</div>
+
+  <form class="quote-form" action="mailto:hello@aadesignandbuild.co.uk" method="get">
+    <div>
+      <label for="first-name">First Name</label>
+      <input type="text" id="first-name" name="first_name" required>
+    </div>
+    <div>
+      <label for="last-name">Last Name</label>
+      <input type="text" id="last-name" name="last_name" required>
+    </div>
+    <div>
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" required>
+    </div>
+    <div>
+      <label for="phone">Telephone Number</label>
+      <input type="tel" id="phone" name="phone">
+    </div>
+    <div class="full">
+      <label for="project-type">Project Type</label>
+      <select id="project-type" name="project_type" required>
+        <option value="" selected disabled>Please select</option>
+        <option>Bathroom</option>
+        <option>Built in Cabinetry</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="full">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="5"></textarea>
+    </div>
+    <div class="full">
+      <button type="submit" class="btn">Send Enquiry</button>
+    </div>
+  </form>
+</section>
+
+<section id="faq">
+  <div class="intro">
+    <div class="eyebrow">FAQ</div>
+    <h2>Frequently asked questions</h2>
+  </div>
+  <div class="faq">
+    <details class="highlight" open>
+      <summary>Can I supply my own materials or fittings?</summary>
+      <p>Absolutely — we're happy to work with the specific materials and fittings you have in mind. We'll just make sure everything you choose works for your space, fits your budget, and meets the high standard we hold for every project we deliver.</p>
+    </details>
+    <details>
+      <summary>How much will my renovation cost?</summary>
+      <p>Placeholder — pricing depends on scope, materials and finishes. We provide a clear, itemised estimate before any work begins.</p>
+    </details>
+    <details>
+      <summary>How long will it take?</summary>
+      <p>Placeholder — timelines vary by project size. We'll give you a realistic schedule as part of your proposal.</p>
+    </details>
+    <details>
+      <summary>Do you work on bathrooms only, or full homes?</summary>
+      <p>Placeholder — our focus is bathrooms and built-in cabinetry, with full design, build and installation handled in-house.</p>
+    </details>
+  </div>
+</section>
+
+<section id="terms">
+  <div class="intro">
+    <div class="eyebrow">Terms &amp; Conditions</div>
+    <h2>Materials &amp; Procurement</h2>
+  </div>
+  <div class="terms-body">
+    <p>We always want our clients to be as happy as possible with the finished result, and we're genuinely happy to work with materials and fittings you've sourced yourself, or with your own ideas and suggestions. We love creating bespoke, unique spaces — that's very much what we're about.</p>
+    <p>That said, we take real pride in our own work, so we do need to check that anything supplied is suitable for its intended use and the working environment. It's not unusual for something to look right but not quite work in practice, so we'll always flag this early on and talk through suitable alternatives together, rather than after the event.</p>
+    <p>Where materials or fittings do need to be sourced on your behalf, we work with a small list of trusted suppliers we use regularly. We're fully transparent about material costs throughout, and any procurement we carry out for you is only ever an additional service where required, never assumed.</p>
+  </div>
+</section>
+
+<section>
+  <div class="intro">
+    <div class="eyebrow">Reviews</div>
+    <h2>What our clients say on Google</h2>
+    <p>See detailed reviews and ratings from our clients on Google. Real feedback from real projects.</p>
+  </div>
+  <div class="google-reviews-container">
+    <p style="text-align: center; color: var(--color-muted); font-size: 15px; line-height: 1.7;">
+      <a href="https://www.google.com/search?q=Andrei+Andieka+Design+Build+reviews" target="_blank" style="color: var(--color-accent); text-decoration: none; font-weight: 600;">View our Google Reviews →</a>
+    </p>
+    <p style="text-align: center; color: var(--color-muted); font-size: 13px; margin-top: 16px;">
+      Have you worked with us? <a href="https://www.google.com/search?q=Andrei+Andieka+Design+Build" target="_blank" style="color: var(--color-accent); text-decoration: none;">Leave a review on Google →</a>
+    </p>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="trust-grid">
+    <div>
+      <div class="eyebrow">Confidence built in</div>
+      <h2 style="font-size: 32px; margin-bottom: 16px;">Every project is protected</h2>
+      <p style="color: var(--color-muted); line-height: 1.6;">We hold ourselves to the same standards we'd expect as homeowners — clear contracts, careful workmanship, and cover that protects your investment.</p>
+    </div>
+    <ul class="trust-list">
+      <li>Fixed-price, transparent contracts</li>
+      <li>Milestone-based payments</li>
+      <li>Public liability insurance</li>
+      <li>12-month workmanship warranty</li>
+    </ul>
+  </div>
+</section>
+
+<footer id="contact">
+  <p>&copy; Andrei Andieka Design &amp; Build</p>
+  <p>Contact details to be added.</p>
+</footer>
+
+</body>
+</html>
